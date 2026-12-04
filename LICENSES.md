@@ -1,56 +1,54 @@
 # Lisensi Komponen Pihak Ketiga
 
-Dokumen ini memuat lisensi komponen pihak ketiga yang dipakai oleh ASN Calc. (ASN Suite, ASN Studio, Alpi Sukrian Nasution). Kode sumber proyek ini dilisensikan GPL-3.0 (lihat `LICENSE`); atribusi OpenCalc ada di `NOTICE.md`.
+Dokumen ini mencatat lisensi komponen pihak ketiga yang dipakai ASN Calc. (ASN Suite, ASN Studio). Kode proyek ini berlisensi GPL-3.0 ([LICENSE](LICENSE)); atribusi OpenCalc ada di [NOTICE.md](NOTICE.md).
 
-## Ringkasan
+## Komponen yang terdistribusi di APK
 
-### Komponen yang ikut terdistribusi di dalam APK
+| Komponen | Versi | Pemilik hak cipta | Lisensi |
+|---|---|---|---|
+| `androidx.core:core-ktx` | 1.13.1 | The Android Open Source Project | Apache-2.0 |
+| `androidx.activity:activity` | 1.9.3 | The Android Open Source Project | Apache-2.0 |
+| `androidx.appcompat:appcompat` | 1.7.0 | The Android Open Source Project | Apache-2.0 |
+| Dependency transitif AndroidX (`core`, `lifecycle-*`, `savedstate`, `fragment`, `appcompat-resources`, `vectordrawable*`, `customview*`, `startup-runtime`, `profileinstaller`, `annotation*`, `collection*`, dll.) | ditentukan Gradle | The Android Open Source Project | Apache-2.0 |
+| `com.google.guava:listenablefuture` (stub transitif) | 1.0 | Google LLC | Apache-2.0 |
+| `org.jetbrains.kotlin:kotlin-stdlib` | 2.0.0 | JetBrains s.r.o. dan kontributor Kotlin | Apache-2.0 |
+| `org.jetbrains:annotations` (transitif) | ditentukan Gradle | JetBrains s.r.o. | Apache-2.0 |
+| Font Manrope (`res/font/manrope_vf.ttf`) | 4.505 | The Manrope Project Authors | SIL OFL 1.1 |
+| Bentuk ikon backspace (`res/drawable/asn_ic_backspace.xml`) | — | Google LLC (Material Design Icons) | Apache-2.0 |
 
-| Komponen | Versi | Pemilik hak cipta | Lisensi | Kewajiban |
-|---|---|---|---|---|
-| `androidx.core:core-ktx` | 1.13.1 | The Android Open Source Project | Apache-2.0 | Sertakan salinan lisensi; pertahankan pemberitahuan hak cipta |
-| `androidx.activity:activity` | 1.9.3 | The Android Open Source Project | Apache-2.0 | Sama seperti di atas |
-| `androidx.appcompat:appcompat` | 1.7.0 | The Android Open Source Project | Apache-2.0 | Sama seperti di atas |
-| Dependency transitif AndroidX (`core`, `lifecycle-*`, `savedstate`, `fragment`, `appcompat-resources`, `vectordrawable*`, `customview*`, `startup-runtime`, `profileinstaller`, `annotation*`, `collection*`, dan sejenisnya) | Ditentukan Gradle | The Android Open Source Project | Apache-2.0 | Sama seperti di atas |
-| `com.google.guava:listenablefuture` (artefak stub, tarikan transitif AndroidX) | 1.0 | Google LLC | Apache-2.0 | Sama seperti di atas |
-| `org.jetbrains.kotlin:kotlin-stdlib` | Mengikuti versi Kotlin (2.0.0) | JetBrains s.r.o. dan kontributor Kotlin | Apache-2.0 | Sama seperti di atas |
-| `org.jetbrains:annotations` (tarikan transitif Kotlin stdlib) | Ditentukan Gradle | JetBrains s.r.o. | Apache-2.0 | Sama seperti di atas |
-| Font Manrope (`res/font/manrope_vf.ttf`) | 4.505 | The Manrope Project Authors | SIL OFL 1.1 | Sertakan pemberitahuan hak cipta dan teks lisensi; jangan menjual font berdiri sendiri; nama font yang dimodifikasi tidak boleh memakai Reserved Font Name (jika ada) |
-| Bentuk ikon backspace (`res/drawable/asn_ic_backspace.xml`) | n/a | Google LLC (Material Design Icons) | Apache-2.0 | Sama seperti di atas |
+**Kewajiban.** Apache-2.0: sertakan salinan lisensi dan pertahankan pemberitahuan hak cipta. OFL 1.1: sertakan hak cipta dan teks lisensi, jangan jual font tersendiri, dan jangan pakai *Reserved Font Name* (bila ada) untuk versi modifikasi.
 
-### Komponen yang hanya dipakai saat build, pengujian, atau CI (tidak ada di dalam APK)
+## Komponen yang diturunkan dari OpenCalc
+
+| Komponen | Pemilik hak cipta | Lisensi |
+|---|---|---|
+| Bagian OpenCalc dalam `MainActivity` dan `calculator/` | Darkempire78 dan kontributor OpenCalc ([clementwzk/OpenCalc](https://github.com/clementwzk/OpenCalc)) | GPL-3.0 |
+
+## Komponen build, pengujian, dan CI (tidak ada di APK)
 
 | Komponen | Versi | Pemilik hak cipta | Lisensi |
 |---|---|---|---|
 | Android Gradle Plugin | 8.8.0 | The Android Open Source Project | Apache-2.0 |
 | Kotlin Gradle Plugin | 2.0.0 | JetBrains s.r.o. dan kontributor Kotlin | Apache-2.0 |
-| Gradle dan Gradle Wrapper (`gradle-wrapper.jar` ikut tersimpan di repositori) | Wrapper tersimpan: 4.6; target: 8.10.2 | Gradle, Inc. dan kontributor | Apache-2.0 |
-| `junit:junit` (hanya untuk unit test) | 4.13.2 | Kontributor JUnit | EPL-1.0 (https://www.eclipse.org/legal/epl-v10.html) |
-| `org.hamcrest:hamcrest-core` (tarikan transitif JUnit) | 1.3 | www.hamcrest.org | BSD-3-Clause |
-| `actions/checkout`, `actions/setup-java`, `actions/upload-artifact`, `gradle/actions/setup-gradle` (CI) | v4 | GitHub, Inc. dan Gradle, Inc. | MIT |
+| Gradle dan Gradle Wrapper (`gradle-wrapper.jar` tersimpan di repositori) | wrapper 4.6; target 8.10.2 | Gradle, Inc. | Apache-2.0 |
+| `junit:junit` | 4.13.2 | Kontributor JUnit | EPL-1.0 |
+| `org.hamcrest:hamcrest-core` | 1.3 | hamcrest.org | BSD-3-Clause |
+| `actions/checkout`, `setup-java`, `upload-artifact`, `gradle/actions/setup-gradle` | v4 | GitHub, Inc. dan Gradle, Inc. | MIT |
 
-Komponen build/test/CI tidak didistribusikan bersama APK, sehingga kewajiban penyertaan lisensinya tidak berlaku pada APK. Teks lisensi EPL-1.0, BSD-3-Clause, dan MIT tidak disalin di sini karena komponen tersebut tidak diredistribusikan; rujuk URL resmi masing-masing bila diperlukan.
+Komponen ini tidak saya distribusikan bersama APK sehingga kewajiban penyertaan lisensi tidak berlaku. Teks EPL-1.0, BSD-3-Clause, dan MIT tidak saya salin; rujuk URL resmi masing-masing bila perlu.
 
-### Komponen yang diturunkan dari OpenCalc
+## Aset milik proyek
 
-| Komponen | Pemilik hak cipta | Lisensi |
-|---|---|---|
-| Bagian OpenCalc dalam `MainActivity` dan `calculator/` (lihat `NOTICE.md`) | Darkempire78 dan kontributor OpenCalc (https://github.com/clementwzk/OpenCalc) | GPL-3.0 |
+Ikon peluncur (`ic_launcher_foreground.xml`) serta seluruh warna, dimensi, tema, gaya, dan drawable tombol (prefiks `asn_`) adalah bagian dari sistem desain ASN Suite. Saya tidak menemukan atribusi pihak ketiga pada berkas-berkas ini.
 
-### Aset milik proyek (tanpa atribusi pihak ketiga)
+## Catatan verifikasi
 
-Ikon peluncur (`ic_launcher_foreground.xml`), seluruh warna, dimensi, tema, gaya, dan drawable tombol (prefiks `asn_`) merupakan bagian dari sistem desain ASN Suite. Tidak ditemukan atribusi pihak ketiga pada berkas-berkas ini di dalam repositori.
+- Versi dependency langsung berasal dari `gradle/libs.versions.toml`. Versi transitif ditentukan Gradle dan belum saya verifikasi; jalankan `gradle :app:dependencies --configuration releaseRuntimeClasspath`. Seluruh artefak AndroidX berlisensi Apache-2.0, sehingga perbedaan versi transitif tidak mengubah kewajiban lisensi.
+- Hak cipta Manrope diambil dari metadata berkas font (versi 4.505). Metadata tidak memuat teks lisensi maupun deklarasi *Reserved Font Name*; saya menetapkan lisensi OFL 1.1 dari proyek upstream dan perlu mencocokkannya dengan `OFL.txt` upstream.
+- Bentuk ikon backspace identik dengan ikon "backspace" Material Design Icons; asalnya tidak tercatat di repositori, sehingga saya mencantumkan atribusinya secara konservatif.
+- Distribusi APK kepada pihak lain mewajibkan pemberitahuan hak cipta dan salinan lisensi di atas disertakan (misalnya lewat layar "Lisensi" atau berkas yang menyertai APK). Aplikasi belum memiliki layar tersebut, dan kewajiban ini tidak timbul selama APK hanya saya pakai pribadi.
 
-## Catatan Verifikasi
-
-- Versi dependency langsung berasal dari `gradle/libs.versions.toml`. Daftar dependency transitif dan versi persisnya ditentukan oleh Gradle saat resolusi dan belum dapat diverifikasi di lingkungan audit ini (tanpa jaringan). Jalankan `gradle :app:dependencies --configuration releaseRuntimeClasspath` untuk mendapatkan daftar pastinya. Seluruh artefak AndroidX berlisensi Apache-2.0, sehingga perbedaan versi transitif tidak mengubah kewajiban lisensi.
-- Hak cipta font Manrope diambil dari metadata di dalam berkas font (`Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)`, versi 4.505). Metadata font tidak memuat teks lisensi maupun deklarasi Reserved Font Name. Lisensi SIL OFL 1.1 ditetapkan dari proyek upstream dan perlu dicocokkan dengan berkas `OFL.txt` upstream bila tersedia.
-- Bentuk ikon backspace identik dengan ikon "backspace" pada Material Design Icons. Asal-usul ikon tidak tercatat di repositori; atribusi di atas ditetapkan secara konservatif.
-- Distribusi APK kepada pihak lain mewajibkan pemberitahuan hak cipta dan salinan lisensi di atas disertakan (misalnya lewat layar "Lisensi" di dalam aplikasi atau berkas yang menyertai APK). Aplikasi saat ini tidak memiliki layar semacam itu; kewajiban ini tidak timbul selama APK hanya dipakai pribadi.
-
----
-
-## Teks Lisensi
+## Teks lisensi
 
 ### SIL Open Font License 1.1 (Manrope)
 
@@ -150,9 +148,9 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-### Apache License 2.0 (AndroidX, Kotlin, Material Design Icons, dan komponen Apache-2.0 lainnya)
+### Apache License 2.0
 
-Pemberitahuan hak cipta: Copyright The Android Open Source Project (AndroidX, Android Gradle Plugin); Copyright JetBrains s.r.o. dan kontributor Kotlin (Kotlin, JetBrains annotations); Copyright Google LLC (Guava listenablefuture, Material Design Icons); Copyright Gradle, Inc. (Gradle).
+Berlaku untuk AndroidX, Kotlin, JetBrains annotations, Guava listenablefuture, Gradle, dan Material Design Icons. Pemberitahuan hak cipta: The Android Open Source Project (AndroidX, Android Gradle Plugin); JetBrains s.r.o. dan kontributor Kotlin; Google LLC (Guava listenablefuture, Material Design Icons); Gradle, Inc.
 
 ```
                                  Apache License

@@ -1,77 +1,54 @@
 # ASN Calc.
 
-Kalkulator aritmetika dasar untuk Android dengan tema gelap, bagian dari **ASN Suite**. Fork dari [OpenCalc](https://github.com/clementwzk/OpenCalc) (GPL-3.0).
+Kalkulator aritmetika dasar untuk Android dengan tema gelap. Bagian dari **ASN Suite**.
+
+Saya mengembangkan ASN Calc. sebagai *custom build* dari [OpenCalc](https://github.com/clementwzk/OpenCalc), yang berlisensi GPL-3.0. Lihat [Lisensi](#lisensi).
 
 | | |
 |---|---|
-| **Developer** | Alpi Sukrian Nasution |
-| **Perusahaan** | ASN Studio |
-| **Rangkaian aplikasi** | ASN Suite |
-| **Versi** | 1.1 (versionCode 2) |
-| **Package** | `com.asnstudio.asncalc` |
-| **Bahasa antarmuka** | Bahasa Indonesia |
+| Versi | 1.1 (versionCode 2) |
+| Pengembang | Alpi Sukrian Nasution, ASN Studio |
+| Package | `com.asnstudio.asncalc` |
+| Android | minimum 8.0 (API 26); compileSdk dan targetSdk 35 |
 
 ## Deskripsi
 
-ASN Calc. adalah aplikasi satu layar yang menghitung ekspresi aritmetika secara langsung saat diketik. Hasil sementara tampil di bawah ekspresi dengan awalan **=**, dan menekan **=** mengubah ekspresi menjadi hasil akhir. Seluruh perhitungan memakai `BigDecimal`, sehingga bilangan besar tetap eksak dan operasi seperti `0,1 + 0,2` menghasilkan `0,3` tanpa galat floating point.
-
-Aplikasi tidak meminta izin apa pun, tidak memakai jaringan, dan tidak menyimpan data.
+Aplikasi satu layar yang menghitung ekspresi secara langsung saat diketik. Hasil sementara tampil di bawah ekspresi dengan awalan **=**; menekan **=** mengubah ekspresi menjadi hasil akhir. Seluruh perhitungan memakai `BigDecimal`, sehingga `0,1 + 0,2` menghasilkan `0,3` tanpa galat floating point. Aplikasi tidak meminta izin, tidak memakai jaringan, dan tidak menyimpan data.
 
 ## Fitur
 
-- Operasi tambah, kurang, kali, bagi, persen, dan tanda kurung.
-- Pratinjau hasil langsung saat mengetik.
-- Persen kontekstual: `100 + 10%` bernilai `110`, sedangkan `100 × 10%` bernilai `10`.
-- Perkalian implisit: `2(3)`, `(2)(3)`, dan `(2)3` bernilai `6`.
-- Kurung tutup yang belum ditulis ditambahkan otomatis: `2×(3+2` bernilai `10`.
-- Pemisah ribuan dan tanda desimal mengikuti locale perangkat.
-- Kursor dapat dipindahkan; penyisipan dan penghapusan menjaga format angka.
-- Tekan lama tombol hapus untuk mengosongkan seluruh ekspresi.
-- Tekan lama hasil untuk menyalinnya ke papan klip.
-- Pesan kesalahan: "Tidak dapat membagi dengan 0", "Format tidak valid", dan "Nilai terlalu besar".
-- Ukuran teks menyesuaikan panjang ekspresi agar selalu muat satu baris.
-- Umpan balik haptic dan animasi tekan tombol tanpa ripple (perubahan ukuran dan warna yang lembut).
-- Judul "Kalkulator" di kiri atas dan margin layar yang seragam.
-- Tampilan edge-to-edge, splash screen Android 12+, ikon adaptif dengan lapisan monokrom.
-- Penyesuaian dimensi untuk mode lanskap dan layar lebar (sw600dp, sw840dp).
+- Tambah, kurang, kali, bagi, persen, dan tanda kurung; pratinjau hasil langsung.
+- Persen kontekstual: `100 + 10%` = `110`, sedangkan `100 × 10%` = `10`.
+- Perkalian implisit (`2(3)`, `(2)3`) dan penutupan kurung otomatis (`2×(3+2` = `10`).
+- Pemisah ribuan dan tanda desimal mengikuti locale perangkat; kursor dapat dipindahkan tanpa merusak format angka.
+- Tekan lama tombol hapus untuk mengosongkan ekspresi; tekan lama hasil untuk menyalin.
+- Pesan galat: "Tidak dapat membagi dengan 0", "Format tidak valid", "Nilai terlalu besar".
+- Ukuran teks menyesuaikan panjang ekspresi; umpan balik haptic dan animasi tekan tanpa ripple.
+- Edge-to-edge, splash screen Android 12+, ikon adaptif dengan lapisan monokrom, dan tata letak lanskap serta layar lebar (sw600dp, sw840dp).
 
-Perilaku yang perlu diketahui:
-
-- Hasil dibulatkan ke 10 digit desimal (`HALF_EVEN`), lalu angka nol di belakang koma dibuang.
-- Pembagian tak habis dihitung dengan presisi 40 digit sebelum dibulatkan.
-- Panjang ekspresi dibatasi 500 karakter.
-- Aktivitas diatur `showWhenLocked`, sehingga kalkulator dapat dibuka di atas layar kunci.
+Batasan perilaku: hasil dibulatkan ke 10 digit desimal (`HALF_EVEN`) dan angka nol di belakang koma dibuang; pembagian tak habis dihitung dengan presisi 40 digit; ekspresi maksimum 500 karakter; aktivitas diatur `showWhenLocked` sehingga dapat dibuka di atas layar kunci.
 
 ## Arsitektur
 
-Aplikasi berupa satu `Activity` dengan View System berbasis XML. Logika perhitungan dipisahkan dari UI sehingga dapat diuji sebagai unit test JVM murni.
+Satu `Activity` berbasis View System (XML). Logika perhitungan terpisah dari UI sehingga dapat diuji sebagai unit test JVM.
 
 ```
-Input pengguna ──► MainActivity
-                     │
-                     ├─ NumberFormatter   menyisipkan pemisah ribuan pada tampilan
-                     │
-                     └─ evaluate()
-                          ├─ Expression         normalisasi: × ÷ → * /, hapus pemisah, 
-                          │                     perkalian implisit, persen, kurung otomatis
-                          └─ Calculator         parser rekursif (ekspresi → suku → faktor)
-                                                berbasis BigDecimal
-                                 │
-                                 └─ CalculationFlags   syntaxError / divisionByZero / overflow
+MainActivity ──► NumberFormatter        pemisah ribuan pada tampilan
+     └─────────► evaluate()
+                   ├─ Expression        normalisasi: × ÷ → * /, perkalian implisit, persen, kurung otomatis
+                   └─ Calculator        parser rekursif berbasis BigDecimal
+                        └─ CalculationFlags   syntaxError / divisionByZero / overflow
 ```
 
 | Komponen | Tanggung jawab |
 |---|---|
-| `MainActivity` | Menyambungkan tombol, logika penyuntingan ekspresi, menampilkan hasil dan galat, salin ke papan klip |
-| `calculator/Calculator` | Evaluator aritmetika `+ - * /`, kurung, dan tanda unary |
-| `calculator/parser/Expression` | Mengubah teks tampilan menjadi ekspresi bersih, termasuk penanganan persen |
-| `calculator/parser/NumberFormatter` | Memformat angka dengan pemisah ribuan sesuai locale |
-| `calculator/CalculationFlags` | Penampung status galat perhitungan |
-| `ui/KeypadLayout` | Grid tombol dengan jumlah kolom tetap dan satu kali pass pengukuran |
+| `MainActivity` | Tombol, penyuntingan ekspresi, hasil dan galat, salin ke papan klip |
+| `calculator/` | `Calculator`, `CalculationFlags`, `parser/Expression`, `parser/NumberFormatter` |
+| `ui/KeypadLayout` | Grid tombol dengan kolom tetap dan satu kali pass pengukuran |
 | `ui/TextFit` | Menyesuaikan ukuran teks agar muat satu baris |
-| `ui/KeyPressFeedback` | Animasi ukuran dan warna saat tombol ditekan (tanpa ripple) |
-| `ui/SystemBars` | Edge-to-edge gelap dan penerapan inset system bar |
-| `ui/AsnSnack` | Snackbar ringan (ditampilkan pada Android 12L ke bawah; Android 13+ memakai konfirmasi salin bawaan sistem) |
+| `ui/KeyPressFeedback` | Animasi ukuran dan warna saat tombol ditekan |
+| `ui/SystemBars` | Edge-to-edge gelap dan inset system bar |
+| `ui/AsnSnack` | Snackbar ringan untuk Android 12L ke bawah (Android 13+ memakai konfirmasi salin bawaan sistem) |
 
 ## Teknologi
 
@@ -81,89 +58,46 @@ Input pengguna ──► MainActivity
 | Android Gradle Plugin | 8.8.0 |
 | Gradle | 8.10.2 |
 | JDK untuk build | 17 |
-| compileSdk / targetSdk | 35 |
-| minSdk | 26 (Android 8.0) |
 | Bytecode target | Java 8 |
-| UI | View System (XML) + AppCompat, tanpa Compose |
-| Font | Manrope variable (bobot 400, 600, 700) |
-
-## Dependency
-
-Dependency runtime (dideklarasikan di `gradle/libs.versions.toml`):
-
-| Library | Versi |
-|---|---|
 | `androidx.core:core-ktx` | 1.13.1 |
 | `androidx.activity:activity` | 1.9.3 |
 | `androidx.appcompat:appcompat` | 1.7.0 |
+| `junit:junit` (uji unit) | 4.13.2 |
+| Font Manrope (variabel; bobot 400, 600, 700) | 4.505 |
 
-Dependency pengujian: `junit:junit` 4.13.2.
+Versi dideklarasikan di `gradle/libs.versions.toml`. UI memakai View System dan AppCompat, tanpa Compose.
 
-Rincian lisensi seluruh komponen pihak ketiga ada di [LICENSES.md](LICENSES.md).
-
-## Struktur Proyek
+## Struktur proyek
 
 ```
-.
-├── .github/workflows/build.yml   Workflow build APK debug
-├── app/
-│   ├── build.gradle.kts
-│   └── src/
-│       ├── main/
-│       │   ├── AndroidManifest.xml
-│       │   ├── java/com/asnstudio/asncalc/
-│       │   │   ├── MainActivity.kt
-│       │   │   ├── calculator/           Logika perhitungan dan parser
-│       │   │   └── ui/                   Komponen tampilan
-│       │   └── res/                      Layout, drawable, font, nilai, tema
-│       └── test/                         Unit test (ExpressionUnitTest, NumberFormatterTest)
-├── gradle/
-│   ├── libs.versions.toml
-│   └── wrapper/
-├── build.gradle.kts
-├── settings.gradle.kts
-├── gradle.properties
-├── CHANGELOG.md
-├── LICENSE
-├── LICENSES.md
-├── NOTICE.md
-└── README.md
+.github/workflows/build.yml
+app/src/main/java/com/asnstudio/asncalc/{MainActivity.kt, calculator/, ui/}
+app/src/main/res/
+app/src/test/                   ExpressionUnitTest, NumberFormatterTest
+gradle/libs.versions.toml
+CHANGELOG.md  LICENSE  LICENSES.md  NOTICE.md  README.md
 ```
 
-## Persyaratan Sistem
+## Build
 
-Perangkat: Android 8.0 (API 26) atau lebih baru.
+Prasyarat: JDK 17 dan Android SDK (platform `android-35`). Tentukan lokasi SDK lewat `ANDROID_HOME` atau `local.properties` (`sdk.dir=...`, diabaikan Git).
 
-Lingkungan build:
+```bash
+gradle assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
+gradle testDebugUnitTest      # uji unit
+```
 
-- JDK 17
-- Android SDK dengan platform `android-35` dan build-tools yang sesuai
-- Gradle 8.10.2 (atau Android Studio yang kompatibel dengan AGP 8.8.0)
+APK debug ditandatangani dengan debug keystore bawaan Android; saya tidak menyimpan keystore di repositori.
 
-## Konfigurasi dan Build
+**Catatan wrapper.** `gradlew` dan `gradle-wrapper.jar` berasal dari Gradle 4.6, sedangkan `gradle-wrapper.properties` menunjuk Gradle 8.10.2. Saya akan menyelaraskannya dengan menjalankan `gradle wrapper --gradle-version 8.10.2`, lalu meng-commit hasilnya; sampai saat itu, gunakan `gradle` yang terpasang.
 
-1. Pastikan `ANDROID_HOME` mengarah ke Android SDK, atau buat `local.properties` berisi `sdk.dir=/jalur/ke/Android/Sdk` (berkas ini diabaikan Git).
-2. Build APK debug:
+Workflow CI (`build.yml`) berjalan pada *push* dan pemicu manual: build `assembleDebug` dengan JDK 17 lalu mengunggah artifact `asn-calc-debug-apk` (30 hari). Saya tidak mengotomatiskan rilis atau publikasi.
 
-   ```
-   gradle assembleDebug
-   ```
+## Lisensi
 
-   APK dihasilkan di `app/build/outputs/apk/debug/app-debug.apk`. APK debug ditandatangani dengan debug keystore bawaan Android SDK (`~/.android/debug.keystore`) yang dibuat otomatis oleh Gradle; repositori ini tidak menyimpan keystore apa pun.
-3. Jalankan unit test:
+GNU General Public License v3.0 ([LICENSE](LICENSE)).
 
-   ```
-   gradle testDebugUnitTest
-   ```
+- © 2026 Alpi Sukrian Nasution, ASN Studio: pengembangan baru dan modifikasi yang saya lakukan.
+- Komponen yang berasal dari OpenCalc tetap tunduk pada hak cipta pemilik aslinya ([NOTICE.md](NOTICE.md)).
 
-Catatan Gradle Wrapper: berkas `gradlew` dan `gradle/wrapper/gradle-wrapper.jar` di repositori ini berasal dari Gradle 4.6, sedangkan `gradle-wrapper.properties` menunjuk Gradle 8.10.2. Untuk menyelaraskannya, jalankan sekali `gradle wrapper --gradle-version 8.10.2` dengan Gradle terpasang, lalu commit hasilnya.
-
-## CI
-
-Workflow `.github/workflows/build.yml` berjalan pada setiap push dan dapat dijalankan manual (`workflow_dispatch`). Alurnya: checkout, JDK 17, Gradle 8.10.2, `gradle assembleDebug`, lalu APK diunggah sebagai artifact `asn-calc-debug-apk` (retensi 30 hari). Workflow tidak membuat release, tag, deployment, maupun publikasi.
-
-## Hak Cipta dan Lisensi
-
-Hak cipta © 2026 Alpi Sukrian Nasution, ASN Studio, atas pengembangan baru dan modifikasi.
-
-ASN Calc. adalah fork dari [OpenCalc](https://github.com/clementwzk/OpenCalc) dan sebagai karya turunan didistribusikan di bawah **GNU General Public License v3.0** (lihat [LICENSE](LICENSE)). Komponen yang berasal dari OpenCalc tetap tunduk pada hak cipta pemilik aslinya; rincian atribusi ada di [NOTICE.md](NOTICE.md). Komponen pihak ketiga lain tercantum di [LICENSES.md](LICENSES.md). Riwayat perubahan ada di [CHANGELOG.md](CHANGELOG.md).
+Lisensi komponen pihak ketiga: [LICENSES.md](LICENSES.md). Riwayat perubahan: [CHANGELOG.md](CHANGELOG.md).

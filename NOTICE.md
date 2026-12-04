@@ -2,33 +2,31 @@
 
 **ASN Calc.** (`com.asnstudio.asncalc`) — ASN Suite — ASN Studio
 
-## Pengembang
+## Hak cipta saya
 
-Copyright (C) 2026 Alpi Sukrian Nasution (ASN Studio).
-
-Pengembangan baru dan modifikasi dalam proyek ini diatribusikan kepada Alpi Sukrian Nasution.
+Copyright (C) 2026 Alpi Sukrian Nasution (ASN Studio), atas pengembangan baru dan modifikasi yang saya lakukan dalam proyek ini.
 
 ## Proyek asal: OpenCalc
 
-ASN Calc. adalah fork dari **OpenCalc** (https://github.com/clementwzk/OpenCalc), dirilis di bawah **GNU General Public License v3.0**. Menurut F-Droid, pembuat aslinya adalah Darkempire78 (https://github.com/Darkempire78/OpenCalc).
+Saya mengembangkan ASN Calc. sebagai *custom build* (karya turunan) dari **OpenCalc** (https://github.com/clementwzk/OpenCalc), berlisensi **GNU General Public License v3.0**. Menurut F-Droid, pembuat aslinya adalah Darkempire78 (https://github.com/Darkempire78/OpenCalc).
 
-Komponen yang berasal dari OpenCalc tetap mengikuti hak cipta dan lisensi GPL-3.0 proyek tersebut:
+Komponen berikut berasal dari OpenCalc dan tetap tunduk pada hak cipta serta lisensi GPL-3.0 proyek tersebut:
 
-| Komponen | Asal |
+| Komponen | Status |
 |---|---|
-| `MainActivity.kt` (logika penyuntingan ekspresi dan tombol; tampilan hasil dimodifikasi) | OpenCalc, dimodifikasi |
-| `calculator/` (`Calculator`, `CalculationFlags`, `parser/Expression`, `parser/NumberFormatter`) | OpenCalc, dimodifikasi |
-| Unit test `ExpressionUnitTest`, `NumberFormatterTest` | Mengikuti komponen yang diuji |
+| `MainActivity.kt` (logika penyuntingan ekspresi dan tombol) | Dari OpenCalc; tampilan hasil dimodifikasi |
+| `calculator/` (`Calculator`, `CalculationFlags`, `parser/Expression`, `parser/NumberFormatter`) | Dari OpenCalc; dimodifikasi |
+| `ExpressionUnitTest`, `NumberFormatterTest` | Mengikuti komponen yang diuji |
 
-## Komponen dan pengembangan baru oleh Alpi Sukrian Nasution
+## Karya baru saya
 
-- Umpan balik sentuh tanpa ripple (`ui/KeyPressFeedback`) dan drawable tombol
-- Judul "Kalkulator", tata letak dan padding layar, awalan "=" pada hasil sementara (v1.1)
-- Sistem desain ASN Suite: warna, dimensi, tema, gaya, prefiks `asn_`
+- `ui/KeyPressFeedback` dan drawable tombol (umpan balik sentuh tanpa ripple)
 - `ui/KeypadLayout`, `ui/TextFit`, `ui/SystemBars`, `ui/AsnSnack`
+- Judul "Kalkulator", tata letak dan padding layar, awalan "=" pada hasil sementara (v1.1)
+- Sistem desain ASN Suite: warna, dimensi, tema, gaya (prefiks `asn_`)
 - Ikon aplikasi (foreground `#F2F3F5`, background `#1C1D21`)
-- Identitas aplikasi: nama, application ID, dokumentasi
+- Identitas aplikasi (nama, application ID) dan dokumentasi
 
 ## Lisensi
 
-Seluruh karya turunan ini didistribusikan di bawah GPL-3.0; teks lengkap ada di [LICENSE](LICENSE). Komponen pihak ketiga lain tercantum di [LICENSES.md](LICENSES.md).
+Saya mendistribusikan seluruh karya turunan ini di bawah GPL-3.0 ([LICENSE](LICENSE)). Komponen pihak ketiga lain tercantum di [LICENSES.md](LICENSES.md).
